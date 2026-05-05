@@ -1,22 +1,20 @@
-const GameState = function () {
-    const gameBoard = GameBoard();
-    const player1 = Player("Player1", "X");
-    const player2 = Player("Player2", "O");
+function GameState(player1Name, player2Name) {
+    const gameBoard = GameBoard()
+    const player1 = Player(player1Name, "X")
+    const player2 = Player(player2Name, "O")
     let draw = false
-    let turn = player1.mark;
+    let turn = player1.mark
     let lastPosition = null
 
-    function placeMarker(row,column) {
-        const postion = {row:row,column:column}
+
+    function placeMarker(row, column) {
+        const postion = { row: row, column: column }
         const isMarkedPlaced = gameBoard.updateBoard(postion, turn)
-        if (isMarkedPlaced) {
-            lastPosition = postion
-            if(checkIfGameEnds()){
-                return true
-            }
-            changeTurn()
-            return false
-        }
+        if (!isMarkedPlaced) return false 
+        lastPosition = postion
+        if (checkIfGameEnds()) return true
+        changeTurn()
+        return false
     }
 
     function reset() {
@@ -31,10 +29,7 @@ const GameState = function () {
     }
 
     function getTurn() {
-        if (turn == player1.mark) {
-            return "Player 1 Turn"
-        }
-        return "Player 2 Turn"
+        return turn == player1.mark ? player1.name : player2.name
     }
 
     function checkIfGameEnds() {
@@ -53,12 +48,8 @@ const GameState = function () {
 
         const rowcheck = board.every((e) => e[column] == turn)
         const columncheck = board[row].every((e) => e == turn)
-        const firstDiagonalCheck = board.every((e, index) => {
-            return board[index][index] == turn
-        })
-        const secondDiagonalCheck = board.every((e, index) => {
-            return board[index][length - index] == turn
-        })
+        const firstDiagonalCheck = board.every((e, index) => board[index][index] == turn)
+        const secondDiagonalCheck = board.every((e, index) => board[index][length - index] == turn)
 
         if (rowcheck || columncheck || firstDiagonalCheck || secondDiagonalCheck) {
             return true
@@ -72,9 +63,9 @@ const GameState = function () {
 
     function getWinner() {
         if (draw) {
-            return 0
+            return "Draw"
         }
-        return turn == "X" ? 1 : 2
+        return turn == player1.mark ? player1.name : player2.name
     }
 
 
@@ -84,7 +75,7 @@ const GameState = function () {
         reset,
         getWinner
     }
-}()
+}
 
 
 function GameBoard() {
@@ -111,9 +102,8 @@ function GameBoard() {
         }
     }
 
-    function getGameBoard() {
-        return gameBoard
-    }
+    const getGameBoard = () => gameBoard.map(row => [...row]);
+
 
     return {
         updateBoard,
