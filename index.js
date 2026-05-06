@@ -122,7 +122,7 @@ function UiManager() {
 
     
     function runClouds() {
-        // setting clouds speed to 60 px per sec so speed will be consist on all devices
+        // setting clouds speed to 50 px per sec so speed will be consist on all devices
 
         const cloudContainer = document.querySelector(".clouds")
         const widthOfContainer = cloudContainer.offsetWidth 
@@ -130,7 +130,7 @@ function UiManager() {
         const clouds = document.querySelectorAll("img")
 
         clouds.forEach((e) => {
-            e.style.animationDuration = `${widthOfContainer / 60}s`
+            e.style.animationDuration = `${widthOfContainer / 50}s`
         })
 
     }
