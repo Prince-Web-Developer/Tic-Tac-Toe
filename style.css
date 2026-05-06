@@ -1,0 +1,92 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    font-size: clamp(1rem,0.8rem + 0.8vw,2rem);
+    font-family: "Walter Turncoat", cursive;
+}
+
+.startScreen{
+    width: 100vw;
+    min-height: 100vh;
+    background: linear-gradient(#00bfff 30%,#b3ecff);
+}
+
+
+.cloudsScreen{
+    opacity: 0.3;
+    height: 30%;
+    height: 200px;
+}
+
+.clouds{
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    position: relative;
+}
+
+.clouds img{
+    position: absolute;
+    height: 80%;
+    right: -150%;
+    animation: slide-out 7s linear 0s infinite;
+}
+
+.img1{
+    top: 0;
+}
+
+.img2{
+    top: 30px;
+}
+
+.center{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.heading{
+   margin-bottom: max(100px,10%); 
+}
+
+.heading h1{
+    max-inline-size: 7ch;
+    text-align: center;
+    color: rgb(40, 54, 245);
+    font-size: clamp(3rem,1.5rem + 0.8vw,4rem);
+}
+
+.orange{
+    color: orangered;
+}
+
+.green{
+    color: green;
+}
+
+.btn{
+    all: unset;
+    background-color: #a52a2a;
+    padding: 12px 24px;
+    border-radius: 10px;
+    color: whitesmoke;
+    font-weight: bold;
+}
+
+.btn:hover{
+    background-color: #a73939;
+    cursor: pointer;
+}
+
+
+
+@keyframes slide-out {
+  from { right: -50%; }
+  to   { right: 150%; }
+}

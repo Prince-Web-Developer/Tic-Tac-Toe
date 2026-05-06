@@ -10,7 +10,7 @@ function GameState(player1Name, player2Name) {
     function placeMarker(row, column) {
         const postion = { row: row, column: column }
         const isMarkedPlaced = gameBoard.updateBoard(postion, turn)
-        if (!isMarkedPlaced) return false 
+        if (!isMarkedPlaced) return false
         lastPosition = postion
         if (checkIfGameEnds()) return true
         changeTurn()
@@ -115,3 +115,47 @@ function GameBoard() {
 function Player(name, mark) {
     return { name, mark }
 }
+
+
+
+function UiManager() {
+
+    
+    function runClouds() {
+        // setting clouds speed to 60 px per sec so speed will be consist on all devices
+
+        const cloudContainer = document.querySelector(".clouds")
+        const widthOfContainer = cloudContainer.offsetWidth 
+
+        const clouds = document.querySelectorAll("img")
+
+        clouds.forEach((e) => {
+            e.style.animationDuration = `${widthOfContainer / 60}s`
+        })
+
+    }
+
+    function changeDisplayOfScreens(e){
+
+        const screens = document.querySelectorAll("body > div")
+
+        const screenToKeepVisible = e.target.dataset.activateScreen
+
+        screens.forEach((e) => {
+            if (e.id == screenToKeepVisible){
+                e.style.display = "block"
+            }
+            else{
+                e.style.display = "none"
+            }
+        })
+    }
+
+    document.querySelectorAll(".screenChanger").forEach((e) => {
+        e.addEventListener("click",changeDisplayOfScreens)
+    })
+    runClouds()
+}
+
+
+UiManager()

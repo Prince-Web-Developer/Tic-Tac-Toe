@@ -1,12 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tic Tac Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Walter+Turncoat&display=swap" rel="stylesheet">
     <script src="index.js" defer></script>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    
+    <div id="startScreen" class="startScreen">
+        <div class="cloudsScreen">
+            <div class="clouds">
+                <img class="img1" height="120" src="images/cloud1.png" alt="simple white cloud image">
+                <img class="img2" height="120" src="images/cloud2.png" alt="simple white cloud image">
+            </div>
+        </div>
+        <div class="heading center">
+            <h1 role="text">Tic <span class="orange">Tac</span> <span class="green">Toe</span></h1>
+        </div>
+        <div class="menuButton center">
+            <button class="btn screenChanger" data-activate-screen="menuScreen">Menu</button>
+        </div>
+    </div>
+    <div id="menuScreen" class="startScreen" style="display: none;">
+        
+    </div>
 </body>
+
 </html>
