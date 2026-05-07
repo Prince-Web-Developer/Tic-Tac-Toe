@@ -120,7 +120,6 @@ function Player(name, mark) {
 
 function UiManager() {
 
-    
     function runClouds() {
         // setting clouds speed to 50 px per sec so speed will be consist on all devices
 
@@ -137,9 +136,12 @@ function UiManager() {
 
     function changeDisplayOfScreens(e){
 
+        const gameManager = null
+
         const screens = document.querySelectorAll("body > div")
 
         const screenToKeepVisible = e.target.dataset.activateScreen
+
 
         screens.forEach((e) => {
             if (e.id == screenToKeepVisible){
@@ -151,10 +153,38 @@ function UiManager() {
         })
     }
 
+
     document.querySelectorAll(".screenChanger").forEach((e) => {
         e.addEventListener("click",changeDisplayOfScreens)
     })
     runClouds()
+
+    document.querySelector("#menuForm").addEventListener("submit",(e) => {
+        e.preventDefault()
+
+        const data = new FormData(e.target);
+
+        const gameMode = data.get("gameMode")
+
+        console.log(gameMode);
+    })
+
+    const labels = document.querySelectorAll(".label")
+    labels.forEach((label) => {
+        label.addEventListener("click",changeFocusLabelColor)
+    })
+
+    function changeFocusLabelColor(e){
+        const labelDataSetValue = e.target.dataset.label
+        labels.forEach((label) => {
+            if (labelDataSetValue == label.dataset.label){
+                label.style.backgroundColor = "#b1e7f9"
+            }
+            else{
+                label.style.backgroundColor = "#00000000"
+            }
+        })
+    }
 }
 
 

@@ -88,8 +88,13 @@
     cursor: pointer;
 }
 
+.menuCards{
+    padding: 20px 0px;
+}
 
-.menuCards {
+.menuCards fieldset{
+    border: none;
+    text-align: center;
     width: 100%;
     display: grid;
     padding: 20px;
@@ -101,14 +106,23 @@
 .card {
     border: 1px solid white;
     position: relative;
-    padding: 20px;
     text-align: center;
     box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
     border-radius: 12px;
 }
 
-.card:hover,
-.card:focus {
+
+.card label{
+    display: block;
+    font-weight: bold;
+    padding: 20px;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.card:hover{
     background-color: #b1e7f9;
     cursor: pointer;
 }
@@ -122,9 +136,28 @@
     left: 0;
     background: url(images/tic-tac-toe-background-removebg-preview.png);
     background-size: contain;
-    opacity: 0.1;
+    opacity: 0.3;
 }
 
+input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.circle{
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    padding: 0;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
 
 
 @keyframes slide-out {

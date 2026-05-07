@@ -30,21 +30,43 @@
         </div>
     </div>
     <div id="menuScreen" class="startScreen" style="display: none;">
-        <div class="menuCards">
-            <div class="card" tabindex="0">
-                <h2>Two Players Game</h2>
-            </div>
-            <div class="card" tabindex="0">
-                <h2>Computer</h2>
-            </div>
-        </div>
 
-        <div class="center">
-            <button class="btn screenChanger" data-activate-screen="gameScreen">Play</button>
-        </div>
+        <button class="btn circle screenChanger" data-activate-screen="startScreen" aria-label="back">
+            <svg xmlns="http://www.w3.org/2000/svg" data-activate-screen="startScreen" height="24px"
+                viewBox="0 -960 960 960" width="24px" fill="#e3e3e3">
+                <path d="M360-240 120-480l240-240 56 56-144 144h568v80H272l144 144-56 56Z" />
+            </svg>
+        </button>
+        <form id="menuForm" class="menuCards">
+            <fieldset>
+                <legend>Select Game Mode</legend>
+                <div class="card" tabindex="0">
+                    <label class="label" data-label="two" for="two">Two Players Game
+                        <input type="radio" data-label="two" name="gameMode" value="two" id="two">
+                    </label>
+    
+                </div>
+                <div class="card" tabindex="0">
+                    <label class="label" data-label="comp" for="comp">Computer
+                        <input type="radio" data-label="comp" name="gameMode" value="comp" id="comp">
+                    </label>
+                    
+                </div>
+            </fieldset>
+
+            <div class="center">
+                <button class="btn screenChanger" type="submit" data-activate-screen="gameScreen">Play</button>
+            </div>
+
+        </form>
+
     </div>
 
-    <div id="gameScreen"></div>
+    <div id="gameScreen">
+        <div class="nameForm">
+
+        </div>
+    </div>
 </body>
 
 </html>
