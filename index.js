@@ -157,7 +157,6 @@ function UiManager() {
     document.querySelectorAll(".screenChanger").forEach((e) => {
         e.addEventListener("click",changeDisplayOfScreens)
     })
-    runClouds()
 
     document.querySelector("#menuForm").addEventListener("submit",(e) => {
         e.preventDefault()
@@ -169,22 +168,27 @@ function UiManager() {
         console.log(gameMode);
     })
 
-    const labels = document.querySelectorAll(".label")
-    labels.forEach((label) => {
-        label.addEventListener("click",changeFocusLabelColor)
+    const radios = document.querySelectorAll(".radio")
+    radios.forEach((e) => {
+        e.addEventListener("change",changeFocusLabelColor)
     })
 
-    function changeFocusLabelColor(e){
-        const labelDataSetValue = e.target.dataset.label
-        labels.forEach((label) => {
-            if (labelDataSetValue == label.dataset.label){
-                label.style.backgroundColor = "#b1e7f9"
+    function changeFocusLabelColor(){
+        radios.forEach((e) => {
+            if (e.checked){
+                e.parentElement.style.backgroundColor = "#b1e7f9"
             }
-            else{
-                label.style.backgroundColor = "#00000000"
+            else {
+                e.parentElement.style.backgroundColor = "#00000000"
             }
         })
     }
+
+
+
+
+    runClouds()
+    changeFocusLabelColor()
 }
 
 

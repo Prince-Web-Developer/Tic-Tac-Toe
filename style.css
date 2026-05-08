@@ -159,6 +159,10 @@ input[type="radio"] {
     border-radius: 50%;
 }
 
+#gameScreen{
+    margin: 30px;
+}
+
 
 @keyframes slide-out {
     from {
