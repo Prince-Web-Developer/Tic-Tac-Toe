@@ -29,7 +29,7 @@ function GameState(player1Name, player2Name) {
     }
 
     function getTurn() {
-        return turn == player1.mark ? player1.name : player2.name
+        return turn == player1.mark ? player1 : player2
     }
 
     function checkIfGameEnds() {
@@ -65,7 +65,11 @@ function GameState(player1Name, player2Name) {
         if (draw) {
             return "Draw"
         }
-        return turn == player1.mark ? player1.name : player2.name
+        return turn == player1.mark ? player1 : player2
+    }
+
+    function getPlayers() {
+        return { player1: player1, player2: player2 }
     }
 
 
@@ -73,7 +77,9 @@ function GameState(player1Name, player2Name) {
         getTurn,
         placeMarker,
         reset,
-        getWinner
+        getPlayers,
+        getWinner,
+        getBoard: gameBoard.getGameBoard
     }
 }
 
@@ -116,15 +122,20 @@ function Player(name, mark) {
     return { name, mark }
 }
 
+function Computer() {
+
+}
+
 
 
 function UiManager() {
+    let gameState = null
 
     function runClouds() {
         // setting clouds speed to 50 px per sec so speed will be consist on all devices
 
         const cloudContainer = document.querySelector(".clouds")
-        const widthOfContainer = cloudContainer.offsetWidth 
+        const widthOfContainer = cloudContainer.offsetWidth
 
         const clouds = document.querySelectorAll("img")
 
@@ -134,9 +145,7 @@ function UiManager() {
 
     }
 
-    function changeDisplayOfScreens(e){
-
-        const gameManager = null
+    function changeDisplayOfScreens(e) {
 
         const screens = document.querySelectorAll("body > div")
 
@@ -144,10 +153,10 @@ function UiManager() {
 
 
         screens.forEach((e) => {
-            if (e.id == screenToKeepVisible){
+            if (e.id == screenToKeepVisible) {
                 e.style.display = "block"
             }
-            else{
+            else {
                 e.style.display = "none"
             }
         })
@@ -155,27 +164,99 @@ function UiManager() {
 
 
     document.querySelectorAll(".screenChanger").forEach((e) => {
-        e.addEventListener("click",changeDisplayOfScreens)
+        e.addEventListener("click", changeDisplayOfScreens)
     })
 
-    document.querySelector("#menuForm").addEventListener("submit",(e) => {
+    document.querySelector("#menuForm").addEventListener("submit", (e) => {
         e.preventDefault()
 
         const data = new FormData(e.target);
 
         const gameMode = data.get("gameMode")
 
-        console.log(gameMode);
+        gameState = GameState("Player's 1", "Player's 2")
+
+
+        updateInfoBox(gameState.getPlayers())
+        updateGameUi(null)
     })
+
+    function updateInfoBox({ player1, player2 }) {
+
+
+        const player1NameContainer = document.querySelector("#player1Name")
+        const player2NameContainer = document.querySelector("#player2Name")
+
+        const player1MarkContainer = document.querySelector("#player1Mark")
+        const player2MarkContainer = document.querySelector("#player2Mark")
+
+
+        player1NameContainer.textContent = player1.name
+        player1MarkContainer.textContent = player1.mark
+
+        player2NameContainer.textContent = player2.name
+        player2MarkContainer.textContent = player2.mark
+    }
+
+    function updateGameUi(e) {
+        if (e) {
+            const ele = e.target
+            const isGameOver = gameState.placeMarker(ele.dataset.row, ele.dataset.column)
+            if (isGameOver) {
+                displayWinner(gameState.getWinner())
+            }
+        }
+
+        updateBoard(gameState.getBoard())
+        const turnInfoContainer = document.querySelector(".turn")
+        turnInfoContainer.innerHTML = `${gameState.getTurn().name} Turn`
+    }
+
+    function displayWinner(winner) {
+        const dialogH2 = document.querySelector(".winner")
+        if (winner == "Draw") {
+            dialogH2.textContent = "It was a draw"
+        }
+        else {
+            dialogH2.textContent = `${winner.name} won`
+        }
+        showDialog()
+    }
+
+    function showDialog() {
+        const dialog = document.querySelector("dialog")
+        dialog.showModal()
+    }
+
+    document.querySelectorAll(".diagonalBtn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            const dialog = document.querySelector("dialog")
+            dialog.close()
+
+            if (e.target.dataset.replay){
+                document.querySelector("#play").click();
+            }
+        })
+    })
+
+    function updateBoard(board) {
+        const cells = document.querySelectorAll(".cell")
+
+        cells.forEach((e) => e.textContent = board[e.dataset.row][e.dataset.column])
+    }
+
+    document.querySelectorAll(".cell").forEach((e) => e.addEventListener("click", updateGameUi))
+
+
 
     const radios = document.querySelectorAll(".radio")
     radios.forEach((e) => {
-        e.addEventListener("change",changeFocusLabelColor)
+        e.addEventListener("change", changeFocusLabelColor)
     })
 
-    function changeFocusLabelColor(){
+    function changeFocusLabelColor() {
         radios.forEach((e) => {
-            if (e.checked){
+            if (e.checked) {
                 e.parentElement.style.backgroundColor = "#b1e7f9"
             }
             else {
@@ -183,7 +264,6 @@ function UiManager() {
             }
         })
     }
-
 
 
 
