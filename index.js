@@ -131,6 +131,8 @@ function Computer() {
 function UiManager() {
     let gameState = null
 
+    // start screen clouds logic
+
     function runClouds() {
         // setting clouds speed to 50 px per sec so speed will be consist on all devices
 
@@ -144,6 +146,26 @@ function UiManager() {
         })
 
     }
+
+    // here it cloud logic end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // changing screens logic
 
     function changeDisplayOfScreens(e) {
 
@@ -166,6 +188,25 @@ function UiManager() {
     document.querySelectorAll(".screenChanger").forEach((e) => {
         e.addEventListener("click", changeDisplayOfScreens)
     })
+
+
+    // here screen changing logic ends
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // main game ui logic
+
+
 
     document.querySelector("#menuForm").addEventListener("submit", (e) => {
         e.preventDefault()
@@ -212,6 +253,17 @@ function UiManager() {
         turnInfoContainer.innerHTML = `${gameState.getTurn().name} Turn`
     }
 
+    const cells = document.querySelectorAll(".cell")
+
+    function updateBoard(board) {
+        cells.forEach((e) => e.textContent = board[e.dataset.row][e.dataset.column])
+    }
+
+    cells.forEach((e) => e.addEventListener("click", updateGameUi))
+
+
+
+
     function displayWinner(winner) {
         const dialogH2 = document.querySelector(".winner")
         if (winner == "Draw") {
@@ -239,15 +291,18 @@ function UiManager() {
         })
     })
 
-    function updateBoard(board) {
-        const cells = document.querySelectorAll(".cell")
-
-        cells.forEach((e) => e.textContent = board[e.dataset.row][e.dataset.column])
-    }
-
-    document.querySelectorAll(".cell").forEach((e) => e.addEventListener("click", updateGameUi))
 
 
+
+    // here game ui logic ends
+
+
+
+
+
+
+
+    // changing color of radio buttons of menu form on click logic
 
     const radios = document.querySelectorAll(".radio")
     radios.forEach((e) => {
@@ -265,6 +320,7 @@ function UiManager() {
         })
     }
 
+    // here radio button logic ends
 
 
     runClouds()
