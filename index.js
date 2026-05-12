@@ -1,4 +1,23 @@
-function GameState(player1Name, player2Name) {
+function isGameEnded(board,row,column,turn) {
+    
+    const rowcheck = board.every((e) => e[column] == turn)
+    const columncheck = board[row].every((e) => e == turn)
+    const firstDiagonalCheck = board.every((e, index) => board[index][index] == turn)
+    const secondDiagonalCheck = board.every((e, index) => board[index][length - index] == turn)
+
+    if (rowcheck || columncheck || firstDiagonalCheck || secondDiagonalCheck) {
+        return true
+    }
+    return false
+}
+
+
+
+
+
+
+
+function GameState(player1Name, player2Name, isCompGame = false) {
     const gameBoard = GameBoard()
     const player1 = Player(player1Name, "X")
     const player2 = Player(player2Name, "O")
@@ -12,7 +31,7 @@ function GameState(player1Name, player2Name) {
         const isMarkedPlaced = gameBoard.updateBoard(postion, turn)
         if (!isMarkedPlaced) return false
         lastPosition = postion
-        if (checkIfGameEnds()) return true
+        if (checkIfGameEnds(lastPosition.row,lastPosition.column)) return true
         changeTurn()
         return false
     }
@@ -32,26 +51,21 @@ function GameState(player1Name, player2Name) {
         return turn == player1.mark ? player1 : player2
     }
 
-    function checkIfGameEnds() {
-
-        if (lastPosition == null) {
-            return false
+    function isComputerTurn() {
+        if (isCompGame && turn == player2.mark) {
+            return true
         }
+        return false
+    }
 
-        const row = lastPosition.row
-        const column = lastPosition.column
+    function checkIfGameEnds(row,column) {
 
         const board = gameBoard.getGameBoard()
         const length = board[row].length - 1
 
 
 
-        const rowcheck = board.every((e) => e[column] == turn)
-        const columncheck = board[row].every((e) => e == turn)
-        const firstDiagonalCheck = board.every((e, index) => board[index][index] == turn)
-        const secondDiagonalCheck = board.every((e, index) => board[index][length - index] == turn)
-
-        if (rowcheck || columncheck || firstDiagonalCheck || secondDiagonalCheck) {
+        if (isGameEnded(board,row,column,turn)) {
             return true
         }
         else if (!board.flat().includes(null)) {
@@ -78,6 +92,7 @@ function GameState(player1Name, player2Name) {
         placeMarker,
         reset,
         getPlayers,
+        isComputerTurn,
         getWinner,
         getBoard: gameBoard.getGameBoard
     }
@@ -123,13 +138,83 @@ function Player(name, mark) {
 }
 
 function Computer() {
+    const computerMark = "O"
+    function getRemaningSpaces(board) {
+        let leftSpaces = []
 
+        board.forEach((row, rowIndex) => {
+            row.forEach((column, columnIndex) => {
+                if (column == null) {
+                    leftSpaces.push({ row: rowIndex, column: columnIndex })
+                }
+            })
+        })
+
+        return leftSpaces
+    }
+
+    function getBestChoice(board,turn) {
+        const leftSpaces = getRemaningSpaces(board)
+        const results = []
+        let drawCod = null
+
+        const leftSpacesNumber = leftSpaces.length
+
+        if (leftSpacesNumber >= 8){
+            const middleElementExits = leftSpaces.findIndex((e) => e.row == 1 && e.column == 1)
+            return (middleElementExits != -1) ? {"result":0,"pos":leftSpaces[middleElementExits]} : {"result":0,"pos":leftSpaces[2]}
+        }
+
+
+        for (let i = 0; i < leftSpacesNumber; i++){
+            const leftSpace = leftSpaces[i]
+            const result = changeBoard(structuredClone(board),leftSpace,turn)
+            results.push({"result":result,"pos":leftSpace})
+        }
+
+        results.forEach((e,index) => {
+            const result = e["result"]
+            if (typeof result != "number"){
+                results[index]["result"] = getBestChoice(result,turn == "O" ? "X" : "O").result
+            }
+        })
+
+        if (results.length == 1){
+            return results[0]
+        }
+        results.sort((a,b) => a.result - b.result)
+
+        return turn == "O" ? results[0] : results[results.length - 1]
+    }
+
+    function changeBoard(board,postion,turn){
+        const {row,column} = postion
+        board[row][column] = turn
+        const result = isGameOver(board,row,column,turn)
+        if (result != null) {
+            return result
+        }
+        return board
+    }
+
+    
+    function isGameOver(board,row,column,turn) {
+        if (isGameEnded(board,row,column,"O")) return -1
+        if (isGameEnded(board,row,column,"X")) return 1
+        else if (!board.flat().includes(null)) return 0
+        return null
+    }
+
+    return {
+        getBestChoice
+    }
 }
 
 
 
 function UiManager() {
     let gameState = null
+    let computer = null
 
     // start screen clouds logic
 
@@ -209,13 +294,21 @@ function UiManager() {
 
 
     document.querySelector("#menuForm").addEventListener("submit", (e) => {
+        computer = null
         e.preventDefault()
 
         const data = new FormData(e.target);
 
         const gameMode = data.get("gameMode")
 
-        gameState = GameState("Player's 1", "Player's 2")
+
+        if (gameMode == "two") {
+            gameState = GameState("Player's 1", "Player's 2")
+        } else {
+            gameState = GameState("Player's 1", "Player's 2", true)
+            computer = Computer()
+        }
+
 
 
         updateInfoBox(gameState.getPlayers())
@@ -246,11 +339,24 @@ function UiManager() {
             if (isGameOver) {
                 displayWinner(gameState.getWinner())
             }
+
+
         }
 
-        updateBoard(gameState.getBoard())
+        const board = gameState.getBoard()
+        updateBoard(board)
         const turnInfoContainer = document.querySelector(".turn")
         turnInfoContainer.innerHTML = `${gameState.getTurn().name} Turn`
+
+        if (computer != null && gameState.isComputerTurn()) {
+            const result = computer.getBestChoice(board,"O")
+            const {row,column} = result.pos
+            const isGameOver = gameState.placeMarker(row, column)
+            if (isGameOver) {
+                displayWinner(gameState.getWinner())
+            }
+            updateGameUi(null)
+        }
     }
 
     const cells = document.querySelectorAll(".cell")
@@ -285,7 +391,7 @@ function UiManager() {
             const dialog = document.querySelector("dialog")
             dialog.close()
 
-            if (e.target.dataset.replay){
+            if (e.target.dataset.replay) {
                 document.querySelector("#play").click();
             }
         })
