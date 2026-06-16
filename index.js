@@ -3,7 +3,7 @@ function isGameEnded(board,row,column,turn) {
     const rowcheck = board.every((e) => e[column] == turn)
     const columncheck = board[row].every((e) => e == turn)
     const firstDiagonalCheck = board.every((e, index) => board[index][index] == turn)
-    const secondDiagonalCheck = board.every((e, index) => board[index][length - index] == turn)
+    const secondDiagonalCheck = board.every((e, index) => board[index][2 - index] == turn)
 
     if (rowcheck || columncheck || firstDiagonalCheck || secondDiagonalCheck) {
         return true
